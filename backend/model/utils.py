@@ -2,7 +2,9 @@ import pandas as pd
 from config import DATA_FILE_PATH
 
 # Load data
-tramits_data = pd.read_csv(DATA_FILE_PATH)
+tramits_data = pd.read_csv(DATA_FILE_PATH).rename(
+    columns={"Id": "id", "Titol": "title", "Vigent": "current"}
+)
 
 
 def get_tramit_by_id(tramit_id):

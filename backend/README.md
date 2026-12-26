@@ -15,8 +15,9 @@ GET /search
 #### Query Parameters
 | Parameter | Type    | Required | Description                                     |
 |-----------|---------|----------|-------------------------------------------------|
-| q         | string  | Yes      | Search query for tramit titles                  |
-| limit     | integer | No       | Maximum number of results (default: 10)         |
+| q         | string  | No       | Search query for tramit titles (empty: all)     |
+| page      | integer | No       | Page number (default: 1)                        |
+| per_page  | integer | No       | Results per page (default: 10, maximum: 50)     |
 
 #### Response Format
 ```json
@@ -28,17 +29,20 @@ GET /search
             "current": false
         }
     ],
-    "total": 1
+    "pagination": {
+        "page": 1,
+        "per_page": 10,
+        "total_results": 1,
+        "total_pages": 1,
+        "has_next": false,
+        "has_prev": false
+    }
 }
 ```
 
-#### Error Responses
-- `400 Bad Request`: Missing query parameter
-- `404 Not Found`: No matching titles found
-
 #### Example Request
 ```bash
-curl -X GET "http://localhost:5000/search?q=drets&limit=5"
+curl -X GET "http://localhost:5000/search?q=drets&per_page=5"
 ```
 
 ### Get Tramit Details

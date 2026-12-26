@@ -32,7 +32,7 @@ def load_model():
         model.load_state_dict(
             torch.load(MODEL_PATH, weights_only=True, map_location=DEVICE)
         )
-        model.eval()
+        model.to(DEVICE).eval()
         return model
     except Exception as e:
         print(f"Error loading model: {e}")
